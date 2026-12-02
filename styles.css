@@ -1,0 +1,252 @@
+/* ---------- Phase 1: site background and base styling (Cody) ---------- */
+
+:root {
+  --tm-green: #2e7d32;
+  --tm-pending: #c62828;
+  --tm-pending-bg: #fff5f5;
+  --tm-completed: #1565c0;
+}
+
+html {
+  scroll-padding-top: 70px;
+}
+
+body {
+  font-family: "Open Sans", Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* soft green-tinted background with two light "glow" spots */
+  background-color: #f1f8f4;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(46, 125, 50, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(46, 125, 50, 0.08), transparent 45%),
+    linear-gradient(180deg, #f6fbf7 0%, #e8f3ec 100%);
+  background-attachment: fixed;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.header-font {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.site-header {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.site-footer {
+  flex-shrink: 0;
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 6px solid #eee;
+  border-top-color: var(--tm-green);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.navbar .nav-link.active {
+  font-weight: 600;
+  border-bottom: 2px solid var(--tm-green);
+}
+
+/* ---------- Phase 1: due date element (Cody) ---------- */
+
+.task-due {
+  margin-bottom: 0.25rem;
+}
+
+.task-due .due-badge {
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+/* ---------- Create New Task: description is one size smaller than the due date ---------- */
+
+.task-description {
+  font-size: 0.875rem; /* due date line is 1rem */
+  margin-bottom: 0.5rem;
+}
+
+.task-description-label,
+.task-description-input {
+  font-size: 0.875rem;
+}
+
+.task-description-label {
+  font-weight: 600;
+}
+
+/* ---------- Phase 1: pending task styling (Cody) ---------- */
+/* Matches the mock-up: pending tasks get a red underline on the title. */
+
+.task-card.task-pending {
+  border-left: 6px solid var(--tm-pending);
+  background-color: var(--tm-pending-bg);
+}
+
+.task-card.task-pending .card-title {
+  text-decoration: underline;
+  text-decoration-color: var(--tm-pending);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.task-card.task-pending .pending-badge {
+  background-color: var(--tm-pending) !important;
+  color: #fff;
+}
+
+/* ---------- Phase 1: statistics page (Cody) ---------- */
+
+.stat-number {
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.stat-card {
+  border-top: 6px solid var(--tm-green);
+}
+
+.stat-card.stat-pending {
+  border-top-color: var(--tm-pending);
+}
+
+.stat-card.stat-pending .stat-number {
+  color: var(--tm-pending);
+}
+
+.stat-card.stat-completed {
+  border-top-color: var(--tm-completed);
+}
+
+.stat-card.stat-completed .stat-number {
+  color: var(--tm-completed);
+}
+
+.stat-total .stat-number {
+  color: var(--tm-green);
+}
+
+#stat-overdue {
+  color: var(--tm-pending);
+}
+
+/* ---------- Task lines: cards in a horizontal, scrollable row ---------- */
+
+.task-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  overflow-x: auto;
+  /* top padding leaves room for the hover-lift; bottom for the scroll bar and shadow */
+  padding: 0.5rem 0.25rem 1rem;
+}
+
+.task-col {
+  flex: 0 0 auto;
+  /* wide enough for the Edit / Begin Progress / Complete buttons beside the status badge */
+  width: 400px;
+  max-width: 85vw;
+}
+
+.task-line-title {
+  border-bottom: 2px solid var(--tm-green);
+  padding-bottom: 0.25rem;
+}
+
+/* ---------- Themes (Theme dropdown in the navbar) ---------- */
+/* "default" is the original look, so it needs no rules. */
+
+/* Inverted: a direct invert of every color on the page */
+html[data-theme="inverted"] {
+  filter: invert(1);
+}
+
+/* Dark: Bootstrap's dark mode (data-bs-theme="dark") handles cards, forms, the
+   pop-up and text; these rules cover the colors that styles.css sets itself. */
+html[data-theme="dark"] {
+  --tm-green: #66bb6a;
+  --tm-pending: #e53935;
+  --tm-pending-bg: #2d1a1b;
+  --tm-completed: #64b5f6;
+}
+
+html[data-theme="dark"] body {
+  background-color: #121714;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(102, 187, 106, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(102, 187, 106, 0.07), transparent 45%),
+    linear-gradient(180deg, #151b17 0%, #0e1310 100%);
+}
+
+html[data-theme="dark"] #loader {
+  background-color: #121714;
+}
+
+html[data-theme="dark"] .spinner {
+  border-color: #333;
+  border-top-color: var(--tm-green);
+}
+
+html[data-theme="dark"] .stat-label {
+  color: #b8c0c8;
+}
+
+html[data-theme="dark"] .site-header {
+  /* the green header is a little softer so it isn't glaring on a dark page */
+  filter: brightness(0.8);
+}
+
+html[data-theme="dark"] .hover-lift:hover {
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Bootstrap's pale table-success header stays light in dark mode, so darken it */
+html[data-theme="dark"] .table-success {
+  --bs-table-bg: #1f3a26;
+  --bs-table-color: #e9ecef;
+  --bs-table-border-color: #34523b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 3s; }
+  .hover-lift { transition: none; }
+  .hover-lift:hover { transform: none; }
+}
